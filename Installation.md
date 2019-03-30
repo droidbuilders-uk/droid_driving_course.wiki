@@ -11,6 +11,8 @@ git clone git@github.com:uk-r2-builders-club/droid_driving_course.git
 cd droid_driving_course
 
 mkdir db
+mkdir static/members
+mkdir static/droids
 
 sudo ln -s /home/pi/droid_driving_course/r2course.service /etc/systemd/system/
 
