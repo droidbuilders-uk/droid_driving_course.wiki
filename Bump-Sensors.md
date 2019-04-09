@@ -1,7 +1,7 @@
 Bump sensor requirements:
 
 * Three buttons (Fail, pass, manual reset)
-* Two outputs (pass/fail lights)
+* One output (Neopixels)
 * Four address lines
 
 So that is 9 io pins minimum.
