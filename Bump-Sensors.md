@@ -1,4 +1,6 @@
-[[images/bump_stop.jpg = 250px]]
+[[images/bump_stop.jpg]]
+
+<img src="images/bump_stop.jpg" align="left" width="100" >
 
 Bump sensor requirements:
 
