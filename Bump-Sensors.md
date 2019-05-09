@@ -1,4 +1,4 @@
-[[images/bump_stop.jpg]]
+[[images/bump_stop.jpg = 250px]]
 
 Bump sensor requirements:
 
