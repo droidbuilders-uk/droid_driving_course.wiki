@@ -1,2 +1,2 @@
 
-* [[Bump Stops]]
+* [[Bump Sensors]]
