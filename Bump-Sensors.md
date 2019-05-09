@@ -16,3 +16,12 @@ A pass will result in the neopixels turning green for 10 seconds, whilst a fail 
 
 On powerup, the lights will pulse red whilst searching and connecting to the wireless access point. Once connected they will flash briefly through the rainbow and are then ready. If connection fails then they will flash red. If this happens, the sensor will still work to show the results of a pass or fail, but won't record this automatically. 
 
+Power is supplied by a standard USB cable, so single 18650 cell powerbanks can be used. 
+
+Power consumption:
+
+* Waiting: 80mA
+* Pass Lights: 100mA
+* Fail Lights: 100mA
+
+So, a 3000mAh capacity powerbank should last 30 hours between charges. Of course, real world usage and losses would reduce that, but 20+ hours should be fine.
