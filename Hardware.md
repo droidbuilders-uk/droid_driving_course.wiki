@@ -1,5 +1,10 @@
 # Main Hub
 * [[Installation]]
+* [[Configuration]]
+
+# Displays
+* [[Scoreboard]]
+* [[Results]]
 
 # Sensors
 
