@@ -4,6 +4,6 @@ At R2UK in 2018, the Droid Driving Course was revealed. This is a test of speed,
 
 This repository and wiki are for the updated course that will use wireless to automatically track your time and put it on the [leaderboard](https://mot.r2djp.co.uk/leaderboard.php).
 
-[[Overview]]
-[[Hardware]]
+* [[Overview]]
+* [[Hardware]]
 
