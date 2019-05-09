@@ -1,3 +1,5 @@
+[[images/bump_stop.jpg]]
+
 Bump sensor requirements:
 
 * Three buttons (Fail, pass, manual reset)
