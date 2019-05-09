@@ -10,4 +10,8 @@ The bump sensor board is the same for both the bump stop and slalom gates.
 
 Code for the Wemos D1 Mini can be found in this repository under the Arduino directory.
 
+Each sensor is wifi enabled and connects to the private wifi hotspot on the main hub. On a pass/fail trigger, the sensor will send an HTTP request to the main hub containing the pass/fail, and the address of the sensor given by the position of the DIP switches. 
+
+A pass will result in the neopixels turning green for 10 seconds, whilst a fail will turn them red for the same amount of time. After that the sensor resets, ready for the next run.
+
 
