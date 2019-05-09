@@ -14,4 +14,5 @@ Each sensor is wifi enabled and connects to the private wifi hotspot on the main
 
 A pass will result in the neopixels turning green for 10 seconds, whilst a fail will turn them red for the same amount of time. After that the sensor resets, ready for the next run.
 
+On powerup, the lights will pulse red whilst searching and connecting to the wireless access point. Once connected they will flash briefly through the rainbow and are then ready. If connection fails then they will flash red. If this happens, the sensor will still work to show the results of a pass or fail, but won't record this automatically. 
 
