@@ -1,16 +1,13 @@
-[[images/bump_stop.jpg]]
+The bump sensor board is the same for both the bump stop and slalom gates. 
 
-<img src="images/bump_stop.jpg" align="left" width="100" >
+<a href=images/bump_stop.jpg><img src="images/bump_stop.jpg" width="200" ></a>
 
-Bump sensor requirements:
+* At the top of the board is a connector to go to a string of 9 neopixels arranged in a grid.
+* The main board is a Wemos D1 Mini.
+* To the right is a set of 4 DIP switches to program the address (1-15) of the sensor.
+* Along the bottom are 4 connectors for simple switches. Two that trigger a pass, and two that trigger a fail.
+* Finally, at the bottom right is a connection to a push button to reset the board.
 
-* Three buttons (Fail, pass, manual reset)
-* One output (Neopixels)
-* Four address lines
+Code for the Wemos D1 Mini can be found in this repository under the Arduino directory.
 
-So that is 9 io pins minimum.
-
-* Low power.... 
-* Long battery life (12 hours min)
-* Wifi?
 
