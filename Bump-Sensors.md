@@ -24,4 +24,4 @@ Power consumption:
 * Pass Lights: 100mA
 * Fail Lights: 100mA
 
-So, a 3000mAh capacity powerbank should last 30 hours between charges. Of course, real world usage and losses would reduce that, but 20+ hours should be fine.
+So, a 3000mAh capacity powerbank should last 25 hours between charges. Of course, real world usage and losses would reduce that, but 16+ hours should be fine.
