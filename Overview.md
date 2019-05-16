@@ -12,4 +12,4 @@ An [[RFID Reader]] will allow a driver to scan in his droid. Each droid will be 
 
 The large [[Clock]] over the center of the course shows clock time of the run (actual seconds) and also holds an Arduino that receives the connections from the [[Gate Sensors]]
 
-<a href=images/overview.jpg><img src="images/overview.jpg" width="400" ></a>
+<a href=images/overview.jpg><img src="images/overview.jpg" width="750" ></a>
