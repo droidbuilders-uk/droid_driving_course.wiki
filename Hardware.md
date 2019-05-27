@@ -6,7 +6,8 @@
 * [[Scoreboard]]
 * [[Results]]
 
-# Sensors
+# Course Parts
 
 * [[Bump Sensors]]
 * [[Timing Gates]]
+* [[Course Clock]]
