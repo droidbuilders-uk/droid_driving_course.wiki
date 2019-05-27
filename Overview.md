@@ -8,7 +8,7 @@ An [[RFID Reader]] will allow a driver to scan in his droid. Each droid will be 
 
 [[Bump Sensors]] around the course are all wifi enabled and connect to the main hub. When triggered they will send a signal (HTTP call) to the main hub to record any penalties. 
 
-[[Gate Sensors]] have replaced the old microswitch gates and connect directly into the main clock and when triggered will send an HTTP call to the main hub.
+[[Timing Gates]] have replaced the old microswitch gates and connect directly into the main clock and when triggered will send an HTTP call to the main hub.
 
 The large [[Clock]] over the center of the course shows clock time of the run (actual seconds) and also holds an Arduino that receives the connections from the [[Gate Sensors]]
 
