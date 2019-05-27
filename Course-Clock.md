@@ -6,8 +6,8 @@ When pause or stop are triggered, the clock will transmit the time to the main h
 
 The clock will also accept UDP broadcasts over the wireless network. 
 
-## reset
+### reset
 This will do a reset on the clock and put all run details back to zero
 
-## rainbow
+### rainbow
 This will make the clock pulse like a rainbow. 
