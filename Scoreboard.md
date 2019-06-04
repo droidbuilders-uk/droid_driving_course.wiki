@@ -1,0 +1,1 @@
+This is the main scoreboard screen. It will show the current contender, their run progress (times and penalties), and the top ten run times. 
