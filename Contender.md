@@ -1,0 +1,1 @@
+On this page you can manually select the people and droids for the next run, rather than using the RFID scanner.
