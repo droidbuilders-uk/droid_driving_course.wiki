@@ -5,7 +5,7 @@
 # Displays
 * [[Scoreboard]]
 * [[Results]]
-* [[Contender]]
+* [[Contenders]]
 
 # Course Parts
 
