@@ -3,6 +3,7 @@ Standard install (configure wifi, raspi-config, hostname, etc.)
 `sudo apt-get install python3-crypto python3-pip python3-gi python3-websocket python3-socketio-client python3-future python3-flask python-simplejson`
 
 `sudo pip3 install flask-socketio`
+`sudo pip3 install pygame`
 
 `mkdir .r2_builders`
 
