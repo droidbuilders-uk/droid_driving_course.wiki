@@ -1,7 +1,7 @@
 * [[Home]]
 * [[Overview]]
 * [[Hardware]]
-* - [[Course Clock]]
+** [[Course Clock]]
 * - [[Timing Gates]]
 * - [[Bump Sensors]]
 * - [[Shock Sensors]]
