@@ -1,6 +1,6 @@
 * [Home](Home.md)
-* [[Overview]]
-* **[[Hardware]]**
+* [Overview](Overview.md)
+* **[Hardware](Hardware.md)**
 * [[Course Clock]]
 * [[Timing Gates]]
 * [[Bump Sensors]]
