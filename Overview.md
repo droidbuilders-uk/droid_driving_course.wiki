@@ -1,3 +1,5 @@
+# Overview of System
+
 This system automates the recording of runs, and will also ease the setup by making everything wireless to get rid of the miles of cable that the original had. 
 
 A central main hub running on a Raspberry Pi runs the python code in this repository. That code will render webpages to display the current run information, results, etc. This central hub may or may not have a monitor hooked up to it.

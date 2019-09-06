@@ -1,3 +1,5 @@
+# Bill Of Materials
+
 ## Hub
 * Raspberry Pi 
 * 8Gb SD card

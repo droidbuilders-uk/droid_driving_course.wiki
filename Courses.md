@@ -1,4 +1,6 @@
-# Standard Course
+# Course Types
+
+## Standard Course
 
 The droid will start in the center of the course, in the safe area. As soon as the driver is ready, they can take their droid through the first gate.
 
@@ -10,6 +12,6 @@ Having navigated the slalom, you must quickly make it to the second gate of the 
 
 Again you have two bump sensors to tackle, identical to the first two. After that you have the speed run to get to the final gate. On passing the final gate, your clock time is displayed and any penalties are added to it. 
 
-# Standard Course + Dribble
+## Standard Course + Dribble
 
 This is identical to the Standard Course run, except that the final speed run part is replaced with a ball that must be dribbled past the final gate. 

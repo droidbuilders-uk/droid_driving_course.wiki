@@ -1,3 +1,5 @@
+# Course Clock
+
 The course clock is a large five digit RGB LED 8 segment display. It also houses the main Raspberry Pi Hub. 
 
 The clock has five inputs, four from the course gates (start, pause, resume, stop) and one from a reset button. The reset button will zero the clock and wipe any entrants from the current run, ready for someone else to register. 

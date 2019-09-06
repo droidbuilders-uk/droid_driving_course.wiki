@@ -1,3 +1,5 @@
+# Bump Sensors
+
 The bump sensor board is the same for both the bump stop and slalom gates. 
 
 <a href=images/bump_stop.jpg><img src="images/bump_stop.jpg" width="200" ></a>

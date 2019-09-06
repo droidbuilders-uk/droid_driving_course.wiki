@@ -64,7 +64,7 @@ WIKIDOC HTMLFOOT -->
 <!-- the following WIKIDOC comments are optional -->
 
 <!-- WIKIDOC COVER
-<div class='covertitle'><b>Example</b> Documentation<br><span class='generated'>generated from github wiki: 06.09.2019</span></div>
+<div class='covertitle'>Driving Course Documentation<br><span class='generated'>generated from github wiki: 06.09.2019</span></div>
 WIKIDOC COVER -->
 
 <!-- WIKIDOC TOCXSL
@@ -145,6 +145,7 @@ WIKIDOC TOCXSL -->
 <li>[[Hardware]]</li>
 </ul>
 
+<h1 id="bill-of-materials">Bill Of Materials</h1>
 <h2 id="hub">Hub</h2>
 <ul>
 <li>Raspberry Pi</li>
@@ -179,6 +180,7 @@ WIKIDOC TOCXSL -->
 <li>11 * single 18650 power bank (for gates and sensors)</li>
 </ul>
 
+<h1 id="bump-sensors">Bump Sensors</h1>
 <p>The bump sensor board is the same for both the bump stop and slalom gates.</p>
 <p><a href=images/bump_stop.jpg><img src="images/bump_stop.jpg" width="200" ></a></p>
 <ul>
@@ -201,9 +203,11 @@ WIKIDOC TOCXSL -->
 </ul>
 <p>So, a 3000mAh capacity powerbank should last 25 hours between charges. Of course, real world usage and losses would reduce that, but 16+ hours should be fine.</p>
 
+<h1 id="contenders-screen">Contenders Screen</h1>
 <p>On this page you can manually select the people and droids for the next run, rather than using the RFID scanner.</p>
 <p><a href=images/contenders.png><img src="images/contenders.png" width="500" ></a></p>
 
+<h1 id="course-clock">Course Clock</h1>
 <p>The course clock is a large five digit RGB LED 8 segment display. It also houses the main Raspberry Pi Hub.</p>
 <p>The clock has five inputs, four from the course gates (start, pause, resume, stop) and one from a reset button. The reset button will zero the clock and wipe any entrants from the current run, ready for someone else to register.</p>
 <p>When pause or stop are triggered, the clock will transmit the time to the main hub for recording of the results. This makes the clock the master for the time, and as the gate sensors are hard wired it should be the most accurate due to no API lag.</p>
@@ -213,75 +217,36 @@ WIKIDOC TOCXSL -->
 <h3 id="rainbow">rainbow</h3>
 <p>This will make the clock pulse like a rainbow.</p>
 
-<h1 id="standard-course">Standard Course</h1>
+<h1 id="course-types">Course Types</h1>
+<h2 id="standard-course">Standard Course</h2>
 <p>The droid will start in the center of the course, in the safe area. As soon as the driver is ready, they can take their droid through the first gate.</p>
 <p>As soon as the first gate is passed, the clock starts. The first obstacle is a couple of bump sensors. These have three sense areas, two outer ones which will trigger a fail, and a central one that is just the right size for a center R2 foot to fit, which will trigger a pass.</p>
 <p>Once both bump sensors have been attempted, the driver carries on to the slalom part of the course. Three gates have to be navigated around without hitting them. If one is hit then that is a penalty.</p>
 <p>Having navigated the slalom, you must quickly make it to the second gate of the course. Once through here the clock will pause to allow you to gather yourself. As soon as you are ready you may pass through the third gate, whereupon the clock will resume.</p>
 <p>Again you have two bump sensors to tackle, identical to the first two. After that you have the speed run to get to the final gate. On passing the final gate, your clock time is displayed and any penalties are added to it.</p>
-<h1 id="standard-course--dribble">Standard Course + Dribble</h1>
+<h2 id="standard-course--dribble">Standard Course + Dribble</h2>
 <p>This is identical to the Standard Course run, except that the final speed run part is replaced with a ball that must be dribbled past the final gate.</p>
 
-<h1 id="main-hub">Main Hub</h1>
+<h1 id="hardware">Hardware</h1>
+<h2 id="main-hub">Main Hub</h2>
 <ul>
 <li>[[Installation]]</li>
 <li>[[Configuration]]</li>
 </ul>
-<h1 id="displays">Displays</h1>
+<h2 id="displays">Displays</h2>
 <ul>
 <li>[[Scoreboard]]</li>
 <li>[[Results]]</li>
 <li>[[Contenders]]</li>
 </ul>
-<h1 id="course-parts">Course Parts</h1>
+<h2 id="course-parts">Course Parts</h2>
 <ul>
 <li>[[Bump Sensors]]</li>
 <li>[[Timing Gates]]</li>
 <li>[[Course Clock]]</li>
 </ul>
 
-<!-- WIKIDOC CONFIG
---filename documentation.pdf
---page-size A4
---margin-top 2cm
---margin-left 2cm
---margin-bottom 2cm
---margin-right 2cm
---footer-font-name Verdana
---footer-font-size 6
---footer-spacing 10
---footer-right [page]
-WIKIDOC CONFIG -->
-
-<!-- WIKIDOC HTMLHEAD
-<html>
- <head>
-  <STYLE type='text/css'>
-    html { font-family: Verdana, Geneva, sans-serif; font-size: 13px; }
-    .covertitle { padding-top: 40%; text-align: right; font-size: 40px; }
-    .generated { font-size: 12px; }
-
-    table { border-collapse: collapse;  margin: 1em auto 1em auto; width: 90%; border: 1px solid #ccc; }
-    tr td:first-child { border-right: 1px solid #ccc; width: 2.5cm !important;  }
-    table tr:first-child { background-color: #ddd; }
-    table td { font-family: Verdana,Geneva,sans-serif; font-size: 8pt; vertical-align: top; padding: 5px; }
-
-    h1 { page-break-before: always; font-size: 26.6px; }
-    h2 { margin-top: 3ex; font-size: 20px; }
-    h3 { margin-top: 3ex; 13.3px}
-
-    .breakbefore { page-break-before: always; }
-    .wiki_only { display: none; }
-  </STYLE>
- </head>
- <body>
-WIKIDOC HTMLHEAD -->
-
-<!-- WIKIDOC HTMLFOOT
- </body>
-</html>
-WIKIDOC HTMLFOOT -->
-
+<h1 id="pi-installation">Pi Installation</h1>
 <p>Standard install (configure wifi, raspi-config, hostname, etc.)</p>
 <p><code>sudo apt-get install python3-crypto python3-pip python3-gi python3-websocket python3-socketio-client python3-future python3-flask python-simplejson</code></p>
 <p><code>sudo pip3 install flask-socketio</code> <code>sudo pip3 install pygame</code></p>
@@ -294,6 +259,7 @@ WIKIDOC HTMLFOOT -->
 <p><code>sudo systemctl start r2course</code></p>
 <p><code>sudo apt-get install dnsmasq hostapd</code></p>
 
+<h1 id="overview-of-system">Overview of System</h1>
 <p>This system automates the recording of runs, and will also ease the setup by making everything wireless to get rid of the miles of cable that the original had.</p>
 <p>A central main hub running on a Raspberry Pi runs the python code in this repository. That code will render webpages to display the current run information, results, etc. This central hub may or may not have a monitor hooked up to it.</p>
 <p>Other monitors with a Pi Zero attached can be configured for extra displays, connecting to the hub wifi network.</p>
@@ -303,18 +269,22 @@ WIKIDOC HTMLFOOT -->
 <p>The large [[Course Clock]] over the center of the course shows clock time of the run (actual seconds) and also holds an Arduino that receives the connections from the [[Timing Gates]]</p>
 <p><a href=images/overview.jpg><img src="images/overview.jpg" width="750" ></a></p>
 
+<h1 id="results-screen">Results Screen</h1>
 <p>This page just has a list of results from the runs in the current session.</p>
 <p><a href=images/results.png><img src="images/results.png" width="500" ></a></p>
 
+<h1 id="rfid-reader">RFID Reader</h1>
 <p>This uses a TTGO TS v1.0, with 1.44inch screen, lipo battery charger, sound, and SD card reader. Hooked up to this is a PN532 RFID reader.</p>
 <p><a href=images/rfid_reader.jpg><img src="images/rfid_reader.jpg" width="200" ></a></p>
 <p>Each droid will be assigned an RFID tag containing the name of the droid, id number, name of the driver, and their id number. Once the tag is scanned, the droid and driver will be displayed on the main scoreboard screen and they will be ready to start a run.</p>
 <p>The tag will be scanned, and an API call made to register both the droid and the driver with the central hub, and will set the course up ready for a run to start.</p>
 <p><a href=images/rfid_reader_electronics.jpg><img src="images/rfid_reader_electronics.jpg" width="200" ></a></p>
 
+<h1 id="scoreboard-screen">Scoreboard Screen</h1>
 <p>This is the main scoreboard screen. It will show the current contender, their run progress (times and penalties), and the top ten run times.</p>
 <p><a href=images/scoreboard.png><img src="images/scoreboard.png" width="500" ></a></p>
 
+<h1 id="timing-gates">Timing Gates</h1>
 <p>These are 3.3v Adafruit Trinket devices, with an SR04 ultrasonic sensor connected.</p>
 <p><a href=images/timing_gate.jpg><img src="images/timing_gate.jpg" width="200" ></a></p>
 <p>Hardwired into the main timer to cut down on latency, etc. They will still be battery powered locally, but on trigger the output will go low to send a signal to the timer. The signal will stay low for a few seconds, then the gate will reset. This is to make it more reliable and debounce the circuit.</p>

@@ -1,13 +1,14 @@
-# Main Hub
+# Hardware
+## Main Hub
 * [[Installation]]
 * [[Configuration]]
 
-# Displays
+## Displays
 * [[Scoreboard]]
 * [[Results]]
 * [[Contenders]]
 
-# Course Parts
+## Course Parts
 
 * [[Bump Sensors]]
 * [[Timing Gates]]
