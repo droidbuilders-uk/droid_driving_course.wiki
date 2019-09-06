@@ -156,25 +156,9 @@ WIKIDOC TOCXSL -->
 <p><a href=images/overview.jpg><img src="images/overview.jpg" width="750" ></a></p>
 
 <h1 id="hardware">Hardware</h1>
-<h2 id="main-hub">Main Hub</h2>
-<ul>
-<li>[[Installation]]</li>
-<li>[[Configuration]]</li>
-</ul>
-<h2 id="displays">Displays</h2>
-<ul>
-<li>[[Scoreboard]]</li>
-<li>[[Results]]</li>
-<li>[[Contenders]]</li>
-</ul>
-<h2 id="course-parts">Course Parts</h2>
-<ul>
-<li>[[Bump Sensors]]</li>
-<li>[[Timing Gates]]</li>
-<li>[[Course Clock]]</li>
-</ul>
+<p>This is an overview of the hardware used for the course</p>
 
-<h1 id="course-clock">Course Clock</h1>
+<h2 id="course-clock">Course Clock</h2>
 <p>The course clock is a large five digit RGB LED 8 segment display. It also houses the main Raspberry Pi Hub.</p>
 <p>The clock has five inputs, four from the course gates (start, pause, resume, stop) and one from a reset button. The reset button will zero the clock and wipe any entrants from the current run, ready for someone else to register.</p>
 <p>When pause or stop are triggered, the clock will transmit the time to the main hub for recording of the results. This makes the clock the master for the time, and as the gate sensors are hard wired it should be the most accurate due to no API lag.</p>
@@ -184,12 +168,12 @@ WIKIDOC TOCXSL -->
 <h3 id="rainbow">rainbow</h3>
 <p>This will make the clock pulse like a rainbow.</p>
 
-<h1 id="timing-gates">Timing Gates</h1>
+<h2 id="timing-gates">Timing Gates</h2>
 <p>These are 3.3v Adafruit Trinket devices, with an SR04 ultrasonic sensor connected.</p>
 <p><a href=images/timing_gate.jpg><img src="images/timing_gate.jpg" width="200" ></a></p>
 <p>Hardwired into the main timer to cut down on latency, etc. They will still be battery powered locally, but on trigger the output will go low to send a signal to the timer. The signal will stay low for a few seconds, then the gate will reset. This is to make it more reliable and debounce the circuit.</p>
 
-<h1 id="bump-sensors">Bump Sensors</h1>
+<h2 id="bump-sensors">Bump Sensors</h2>
 <p>The bump sensor board is the same for both the bump stop and slalom gates.</p>
 <p><a href=images/bump_stop.jpg><img src="images/bump_stop.jpg" width="200" ></a></p>
 <ul>
@@ -212,24 +196,39 @@ WIKIDOC TOCXSL -->
 </ul>
 <p>So, a 3000mAh capacity powerbank should last 25 hours between charges. Of course, real world usage and losses would reduce that, but 16+ hours should be fine.</p>
 
-<h1 id="rfid-reader">RFID Reader</h1>
+<h2 id="shock-sensors">Shock Sensors</h2>
+<p>People were barreling around the course, bouncing off the barriers. This is against the principle of the course, which is to promote careful driving. To this end, shock sensors have been added to the uprights which will give a penalty if they're hit too hard.</p>
+
+<h2 id="rfid-reader">RFID Reader</h2>
 <p>This uses a TTGO TS v1.0, with 1.44inch screen, lipo battery charger, sound, and SD card reader. Hooked up to this is a PN532 RFID reader.</p>
 <p><a href=images/rfid_reader.jpg><img src="images/rfid_reader.jpg" width="200" ></a></p>
 <p>Each droid will be assigned an RFID tag containing the name of the droid, id number, name of the driver, and their id number. Once the tag is scanned, the droid and driver will be displayed on the main scoreboard screen and they will be ready to start a run.</p>
 <p>The tag will be scanned, and an API call made to register both the droid and the driver with the central hub, and will set the course up ready for a run to start.</p>
 <p><a href=images/rfid_reader_electronics.jpg><img src="images/rfid_reader_electronics.jpg" width="200" ></a></p>
 
-<h1 id="scoreboard-screen">Scoreboard Screen</h1>
+<h2 id="main-hub">Main Hub</h2>
+<p>This is the main Raspberry Pi that controls the whole system</p>
+
+<h2 id="screens">Screens</h2>
+<p>Various Raspberry Pi Zeros can be configured up to display various screens around the course</p>
+
+<h1 id="screen-types">Screen Types</h1>
+<p>This is a list of the various screens programmed into the system</p>
+
+<h2 id="scoreboard-screen">Scoreboard Screen</h2>
 <p>This is the main scoreboard screen. It will show the current contender, their run progress (times and penalties), and the top ten run times.</p>
 <p><a href=images/scoreboard.png><img src="images/scoreboard.png" width="500" ></a></p>
 
-<h1 id="results-screen">Results Screen</h1>
+<h2 id="results-screen">Results Screen</h2>
 <p>This page just has a list of results from the runs in the current session.</p>
 <p><a href=images/results.png><img src="images/results.png" width="500" ></a></p>
 
-<h1 id="contenders-screen">Contenders Screen</h1>
+<h2 id="contenders-screen">Contenders Screen</h2>
 <p>On this page you can manually select the people and droids for the next run, rather than using the RFID scanner.</p>
 <p><a href=images/contenders.png><img src="images/contenders.png" width="500" ></a></p>
+
+<h2 id="admin-screen">Admin Screen</h2>
+<p>This is usually displayed on a laptop and gives access to various functions</p>
 
 <h1 id="bill-of-materials">Bill Of Materials</h1>
 <h2 id="hub">Hub</h2>

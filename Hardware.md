@@ -1,15 +1,3 @@
 # Hardware
-## Main Hub
-* [[Installation]]
-* [[Configuration]]
 
-## Displays
-* [[Scoreboard]]
-* [[Results]]
-* [[Contenders]]
-
-## Course Parts
-
-* [[Bump Sensors]]
-* [[Timing Gates]]
-* [[Course Clock]]
+This is an overview of the hardware used for the course

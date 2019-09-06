@@ -1,4 +1,4 @@
-# Course Clock
+## Course Clock
 
 The course clock is a large five digit RGB LED 8 segment display. It also houses the main Raspberry Pi Hub. 
 
