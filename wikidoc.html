@@ -145,6 +145,92 @@ WIKIDOC TOCXSL -->
 <li>[[Hardware]]</li>
 </ul>
 
+<h1 id="overview-of-system">Overview of System</h1>
+<p>This system automates the recording of runs, and will also ease the setup by making everything wireless to get rid of the miles of cable that the original had.</p>
+<p>A central main hub running on a Raspberry Pi runs the python code in this repository. That code will render webpages to display the current run information, results, etc. This central hub may or may not have a monitor hooked up to it.</p>
+<p>Other monitors with a Pi Zero attached can be configured for extra displays, connecting to the hub wifi network.</p>
+<p>An [[RFID Reader]] will allow a driver to scan in his droid. Each droid will be assigned an RFID tag containing the name of the droid, id number, name of the driver, and their id number. Once the tag is scanned, the droid and driver will be displayed on the main scoreboard screen and they will be ready to start a run.</p>
+<p>[[Bump Sensors]] around the course are all wifi enabled and connect to the main hub. When triggered they will send a signal (HTTP call) to the main hub to record any penalties.</p>
+<p>[[Timing Gates]] have replaced the old microswitch gates and connect directly into the main clock and when triggered will send an HTTP call to the main hub.</p>
+<p>The large [[Course Clock]] over the center of the course shows clock time of the run (actual seconds) and also holds an Arduino that receives the connections from the [[Timing Gates]]</p>
+<p><a href=images/overview.jpg><img src="images/overview.jpg" width="750" ></a></p>
+
+<h1 id="hardware">Hardware</h1>
+<h2 id="main-hub">Main Hub</h2>
+<ul>
+<li>[[Installation]]</li>
+<li>[[Configuration]]</li>
+</ul>
+<h2 id="displays">Displays</h2>
+<ul>
+<li>[[Scoreboard]]</li>
+<li>[[Results]]</li>
+<li>[[Contenders]]</li>
+</ul>
+<h2 id="course-parts">Course Parts</h2>
+<ul>
+<li>[[Bump Sensors]]</li>
+<li>[[Timing Gates]]</li>
+<li>[[Course Clock]]</li>
+</ul>
+
+<h1 id="course-clock">Course Clock</h1>
+<p>The course clock is a large five digit RGB LED 8 segment display. It also houses the main Raspberry Pi Hub.</p>
+<p>The clock has five inputs, four from the course gates (start, pause, resume, stop) and one from a reset button. The reset button will zero the clock and wipe any entrants from the current run, ready for someone else to register.</p>
+<p>When pause or stop are triggered, the clock will transmit the time to the main hub for recording of the results. This makes the clock the master for the time, and as the gate sensors are hard wired it should be the most accurate due to no API lag.</p>
+<p>The clock will also accept UDP broadcasts over the wireless network.</p>
+<h3 id="reset">reset</h3>
+<p>This will do a reset on the clock and put all run details back to zero</p>
+<h3 id="rainbow">rainbow</h3>
+<p>This will make the clock pulse like a rainbow.</p>
+
+<h1 id="timing-gates">Timing Gates</h1>
+<p>These are 3.3v Adafruit Trinket devices, with an SR04 ultrasonic sensor connected.</p>
+<p><a href=images/timing_gate.jpg><img src="images/timing_gate.jpg" width="200" ></a></p>
+<p>Hardwired into the main timer to cut down on latency, etc. They will still be battery powered locally, but on trigger the output will go low to send a signal to the timer. The signal will stay low for a few seconds, then the gate will reset. This is to make it more reliable and debounce the circuit.</p>
+
+<h1 id="bump-sensors">Bump Sensors</h1>
+<p>The bump sensor board is the same for both the bump stop and slalom gates.</p>
+<p><a href=images/bump_stop.jpg><img src="images/bump_stop.jpg" width="200" ></a></p>
+<ul>
+<li>At the top of the board is a connector to go to a string of 9 neopixels arranged in a grid.</li>
+<li>The main board is a Wemos D1 Mini.</li>
+<li>To the right is a set of 4 DIP switches to program the address (1-15) of the sensor.</li>
+<li>Along the bottom are 4 connectors for simple switches. Two that trigger a pass, and two that trigger a fail.</li>
+<li>Finally, at the bottom right is a connection to a push button to reset the board.</li>
+</ul>
+<p>Code for the Wemos D1 Mini can be found in this repository under the Arduino directory.</p>
+<p>Each sensor is wifi enabled and connects to the private wifi hotspot on the main hub. On a pass/fail trigger, the sensor will send an HTTP request to the main hub containing the pass/fail, and the address of the sensor given by the position of the DIP switches.</p>
+<p>A pass will result in the neopixels turning green for 10 seconds, whilst a fail will turn them red for the same amount of time. After that the sensor resets, ready for the next run.</p>
+<p>On powerup, the lights will pulse red whilst searching and connecting to the wireless access point. Once connected they will flash briefly through the rainbow and are then ready. If connection fails then they will flash red. If this happens, the sensor will still work to show the results of a pass or fail, but won't record this automatically.</p>
+<p>Power is supplied by a standard USB cable, so single 18650 cell powerbanks can be used.</p>
+<p>Power consumption:</p>
+<ul>
+<li>Waiting: 80mA</li>
+<li>Pass Lights: 100mA</li>
+<li>Fail Lights: 100mA</li>
+</ul>
+<p>So, a 3000mAh capacity powerbank should last 25 hours between charges. Of course, real world usage and losses would reduce that, but 16+ hours should be fine.</p>
+
+<h1 id="rfid-reader">RFID Reader</h1>
+<p>This uses a TTGO TS v1.0, with 1.44inch screen, lipo battery charger, sound, and SD card reader. Hooked up to this is a PN532 RFID reader.</p>
+<p><a href=images/rfid_reader.jpg><img src="images/rfid_reader.jpg" width="200" ></a></p>
+<p>Each droid will be assigned an RFID tag containing the name of the droid, id number, name of the driver, and their id number. Once the tag is scanned, the droid and driver will be displayed on the main scoreboard screen and they will be ready to start a run.</p>
+<p>The tag will be scanned, and an API call made to register both the droid and the driver with the central hub, and will set the course up ready for a run to start.</p>
+<p><a href=images/rfid_reader_electronics.jpg><img src="images/rfid_reader_electronics.jpg" width="200" ></a></p>
+
+<h1 id="scoreboard-screen">Scoreboard Screen</h1>
+<p>This is the main scoreboard screen. It will show the current contender, their run progress (times and penalties), and the top ten run times.</p>
+<p><a href=images/scoreboard.png><img src="images/scoreboard.png" width="500" ></a></p>
+
+<h1 id="results-screen">Results Screen</h1>
+<p>This page just has a list of results from the runs in the current session.</p>
+<p><a href=images/results.png><img src="images/results.png" width="500" ></a></p>
+
+<h1 id="contenders-screen">Contenders Screen</h1>
+<p>On this page you can manually select the people and droids for the next run, rather than using the RFID scanner.</p>
+<p><a href=images/contenders.png><img src="images/contenders.png" width="500" ></a></p>
+
 <h1 id="bill-of-materials">Bill Of Materials</h1>
 <h2 id="hub">Hub</h2>
 <ul>
@@ -179,115 +265,6 @@ WIKIDOC TOCXSL -->
 <ul>
 <li>11 * single 18650 power bank (for gates and sensors)</li>
 </ul>
-
-<h1 id="bump-sensors">Bump Sensors</h1>
-<p>The bump sensor board is the same for both the bump stop and slalom gates.</p>
-<p><a href=images/bump_stop.jpg><img src="images/bump_stop.jpg" width="200" ></a></p>
-<ul>
-<li>At the top of the board is a connector to go to a string of 9 neopixels arranged in a grid.</li>
-<li>The main board is a Wemos D1 Mini.</li>
-<li>To the right is a set of 4 DIP switches to program the address (1-15) of the sensor.</li>
-<li>Along the bottom are 4 connectors for simple switches. Two that trigger a pass, and two that trigger a fail.</li>
-<li>Finally, at the bottom right is a connection to a push button to reset the board.</li>
-</ul>
-<p>Code for the Wemos D1 Mini can be found in this repository under the Arduino directory.</p>
-<p>Each sensor is wifi enabled and connects to the private wifi hotspot on the main hub. On a pass/fail trigger, the sensor will send an HTTP request to the main hub containing the pass/fail, and the address of the sensor given by the position of the DIP switches.</p>
-<p>A pass will result in the neopixels turning green for 10 seconds, whilst a fail will turn them red for the same amount of time. After that the sensor resets, ready for the next run.</p>
-<p>On powerup, the lights will pulse red whilst searching and connecting to the wireless access point. Once connected they will flash briefly through the rainbow and are then ready. If connection fails then they will flash red. If this happens, the sensor will still work to show the results of a pass or fail, but won't record this automatically.</p>
-<p>Power is supplied by a standard USB cable, so single 18650 cell powerbanks can be used.</p>
-<p>Power consumption:</p>
-<ul>
-<li>Waiting: 80mA</li>
-<li>Pass Lights: 100mA</li>
-<li>Fail Lights: 100mA</li>
-</ul>
-<p>So, a 3000mAh capacity powerbank should last 25 hours between charges. Of course, real world usage and losses would reduce that, but 16+ hours should be fine.</p>
-
-<h1 id="contenders-screen">Contenders Screen</h1>
-<p>On this page you can manually select the people and droids for the next run, rather than using the RFID scanner.</p>
-<p><a href=images/contenders.png><img src="images/contenders.png" width="500" ></a></p>
-
-<h1 id="course-clock">Course Clock</h1>
-<p>The course clock is a large five digit RGB LED 8 segment display. It also houses the main Raspberry Pi Hub.</p>
-<p>The clock has five inputs, four from the course gates (start, pause, resume, stop) and one from a reset button. The reset button will zero the clock and wipe any entrants from the current run, ready for someone else to register.</p>
-<p>When pause or stop are triggered, the clock will transmit the time to the main hub for recording of the results. This makes the clock the master for the time, and as the gate sensors are hard wired it should be the most accurate due to no API lag.</p>
-<p>The clock will also accept UDP broadcasts over the wireless network.</p>
-<h3 id="reset">reset</h3>
-<p>This will do a reset on the clock and put all run details back to zero</p>
-<h3 id="rainbow">rainbow</h3>
-<p>This will make the clock pulse like a rainbow.</p>
-
-<h1 id="course-types">Course Types</h1>
-<h2 id="standard-course">Standard Course</h2>
-<p>The droid will start in the center of the course, in the safe area. As soon as the driver is ready, they can take their droid through the first gate.</p>
-<p>As soon as the first gate is passed, the clock starts. The first obstacle is a couple of bump sensors. These have three sense areas, two outer ones which will trigger a fail, and a central one that is just the right size for a center R2 foot to fit, which will trigger a pass.</p>
-<p>Once both bump sensors have been attempted, the driver carries on to the slalom part of the course. Three gates have to be navigated around without hitting them. If one is hit then that is a penalty.</p>
-<p>Having navigated the slalom, you must quickly make it to the second gate of the course. Once through here the clock will pause to allow you to gather yourself. As soon as you are ready you may pass through the third gate, whereupon the clock will resume.</p>
-<p>Again you have two bump sensors to tackle, identical to the first two. After that you have the speed run to get to the final gate. On passing the final gate, your clock time is displayed and any penalties are added to it.</p>
-<h2 id="standard-course--dribble">Standard Course + Dribble</h2>
-<p>This is identical to the Standard Course run, except that the final speed run part is replaced with a ball that must be dribbled past the final gate.</p>
-
-<h1 id="hardware">Hardware</h1>
-<h2 id="main-hub">Main Hub</h2>
-<ul>
-<li>[[Installation]]</li>
-<li>[[Configuration]]</li>
-</ul>
-<h2 id="displays">Displays</h2>
-<ul>
-<li>[[Scoreboard]]</li>
-<li>[[Results]]</li>
-<li>[[Contenders]]</li>
-</ul>
-<h2 id="course-parts">Course Parts</h2>
-<ul>
-<li>[[Bump Sensors]]</li>
-<li>[[Timing Gates]]</li>
-<li>[[Course Clock]]</li>
-</ul>
-
-<h1 id="pi-installation">Pi Installation</h1>
-<p>Standard install (configure wifi, raspi-config, hostname, etc.)</p>
-<p><code>sudo apt-get install python3-crypto python3-pip python3-gi python3-websocket python3-socketio-client python3-future python3-flask python-simplejson</code></p>
-<p><code>sudo pip3 install flask-socketio</code> <code>sudo pip3 install pygame</code></p>
-<p><code>mkdir .r2_builders</code></p>
-<p><code>git clone git@github.com:uk-r2-builders-club/droid_driving_course.git</code></p>
-<p><code>cd droid_driving_course</code></p>
-<p><code>mkdir db</code> <code>mkdir static/members</code> <code>mkdir static/droids</code></p>
-<p><code>sudo ln -s /home/pi/droid_driving_course/r2course.service /etc/systemd/system/</code></p>
-<p><code>sudo systemctl enable r2course</code></p>
-<p><code>sudo systemctl start r2course</code></p>
-<p><code>sudo apt-get install dnsmasq hostapd</code></p>
-
-<h1 id="overview-of-system">Overview of System</h1>
-<p>This system automates the recording of runs, and will also ease the setup by making everything wireless to get rid of the miles of cable that the original had.</p>
-<p>A central main hub running on a Raspberry Pi runs the python code in this repository. That code will render webpages to display the current run information, results, etc. This central hub may or may not have a monitor hooked up to it.</p>
-<p>Other monitors with a Pi Zero attached can be configured for extra displays, connecting to the hub wifi network.</p>
-<p>An [[RFID Reader]] will allow a driver to scan in his droid. Each droid will be assigned an RFID tag containing the name of the droid, id number, name of the driver, and their id number. Once the tag is scanned, the droid and driver will be displayed on the main scoreboard screen and they will be ready to start a run.</p>
-<p>[[Bump Sensors]] around the course are all wifi enabled and connect to the main hub. When triggered they will send a signal (HTTP call) to the main hub to record any penalties.</p>
-<p>[[Timing Gates]] have replaced the old microswitch gates and connect directly into the main clock and when triggered will send an HTTP call to the main hub.</p>
-<p>The large [[Course Clock]] over the center of the course shows clock time of the run (actual seconds) and also holds an Arduino that receives the connections from the [[Timing Gates]]</p>
-<p><a href=images/overview.jpg><img src="images/overview.jpg" width="750" ></a></p>
-
-<h1 id="results-screen">Results Screen</h1>
-<p>This page just has a list of results from the runs in the current session.</p>
-<p><a href=images/results.png><img src="images/results.png" width="500" ></a></p>
-
-<h1 id="rfid-reader">RFID Reader</h1>
-<p>This uses a TTGO TS v1.0, with 1.44inch screen, lipo battery charger, sound, and SD card reader. Hooked up to this is a PN532 RFID reader.</p>
-<p><a href=images/rfid_reader.jpg><img src="images/rfid_reader.jpg" width="200" ></a></p>
-<p>Each droid will be assigned an RFID tag containing the name of the droid, id number, name of the driver, and their id number. Once the tag is scanned, the droid and driver will be displayed on the main scoreboard screen and they will be ready to start a run.</p>
-<p>The tag will be scanned, and an API call made to register both the droid and the driver with the central hub, and will set the course up ready for a run to start.</p>
-<p><a href=images/rfid_reader_electronics.jpg><img src="images/rfid_reader_electronics.jpg" width="200" ></a></p>
-
-<h1 id="scoreboard-screen">Scoreboard Screen</h1>
-<p>This is the main scoreboard screen. It will show the current contender, their run progress (times and penalties), and the top ten run times.</p>
-<p><a href=images/scoreboard.png><img src="images/scoreboard.png" width="500" ></a></p>
-
-<h1 id="timing-gates">Timing Gates</h1>
-<p>These are 3.3v Adafruit Trinket devices, with an SR04 ultrasonic sensor connected.</p>
-<p><a href=images/timing_gate.jpg><img src="images/timing_gate.jpg" width="200" ></a></p>
-<p>Hardwired into the main timer to cut down on latency, etc. They will still be battery powered locally, but on trigger the output will go low to send a signal to the timer. The signal will stay low for a few seconds, then the gate will reset. This is to make it more reliable and debounce the circuit.</p>
 
 </body>
 </html>
