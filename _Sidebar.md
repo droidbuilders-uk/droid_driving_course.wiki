@@ -1,4 +1,4 @@
-* [Home](Home.md)
+* [Home]
 * [Overview](Overview.md)
 * [Hardware](Hardware.md)
 * - [Course Clock](Course-Clock.md)
