@@ -1,4 +1,4 @@
-* [[Home.md]]
+* [Home.md]
 * [[Overview]]
 * **[[Hardware]]**
 * [[Course Clock]]
