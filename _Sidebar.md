@@ -13,5 +13,6 @@
 * - [[Results]]
 * - [[Contenders]]
 * - [[Admin]]
+* [[Setup]]
 * [[Appendix]]
 * - [[Bill Of Materials]]
