@@ -15,4 +15,5 @@
 * - [[Admin]]
 * [[Setup]]
 * [[Appendix]]
+* - [[Troubleshooting]]
 * - [[Bill Of Materials]]
