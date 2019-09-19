@@ -12,12 +12,12 @@ The RFID tags are NDEF formatted MIFARE Classic 1k tags. There are four NDEF blo
 
 The important one for the driving course is Record 2, with the droid and driver details. This is formatted as:
 
-'''
+```
 droid_name
 droid_uid
 member_name
 member_uid
-'''
+```
 
 This is read in by the RFID reader to send the UIDs to the main hub. 
 
@@ -28,9 +28,9 @@ There is a program in this repository with the code to program cards up. This us
 
 Once the hardware is ready, open up a serial console and you can paste in the CSV of the card you are trying to write. To get a dump of this data you can run the following SQL on the MOT site database. (single click option coming soon)
 
-'''
+```
 SELECT droids.name, droids.droid_uid, 
     CONCAT(members.forename, " ", members.surname), members.member_uid, members.badge_id 
     FROM droids, members where droids.member_uid = members.member_uid 
     ORDER BY members.surname;
-'''
+```
