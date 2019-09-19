@@ -34,3 +34,5 @@ SELECT droids.name, droids.droid_uid,
     FROM droids, members where droids.member_uid = members.member_uid 
     ORDER BY members.surname;
 ```
+
+This will get a list of all members, ordered by surname. 
